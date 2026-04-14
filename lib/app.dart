@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'core/theme/app_theme.dart';
-import 'features/auth/presentation/login_screen.dart';
+import 'splash/presentation/auth_gate_screen.dart';
 
 class MacroSenseApp extends StatelessWidget {
   const MacroSenseApp({super.key});
@@ -11,7 +11,7 @@ class MacroSenseApp extends StatelessWidget {
       title: 'MacroSense',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
-      home: const LoginScreen(),
+      home: const AuthGateScreen(),
     );
   }
 }
