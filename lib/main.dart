@@ -10,7 +10,6 @@ Future<void> main() async {
     anonKey: 'sb_publishable__cnoT5wrafpEbCczJ7Rq9A_juzO7O9z',
   );
 
-  
 
   runApp(const MacroSenseApp());
 }

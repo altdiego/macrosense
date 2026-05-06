@@ -40,13 +40,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
       return;
     }
 
-    if (!email.contains('@')) {
+    if (!email.contains('@') && !email.contains('.')) {
       _showMessage('Ingresa un correo válido');
       return;
     }
 
-    if (password.length < 6) {
-      _showMessage('La contraseña debe tener al menos 6 caracteres');
+    if (password.length < 4) {
+      _showMessage('La contraseña debe tener al menos 4 caracteres');
       return;
     }
 

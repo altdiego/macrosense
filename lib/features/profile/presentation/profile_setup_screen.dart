@@ -88,7 +88,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
         targetCalories: result.calories,
         targetProteinG: result.proteinG,
         targetCarbsG: result.carbsG,
-        targetFiberG: result.fiberG,
+        targetFatG: result.fatG, // 👈 cambia targetFiberG por targetFatG
       );
 
       await _profileService.saveProfile(profile);

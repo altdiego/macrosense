@@ -109,7 +109,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   const SizedBox(height: 28),
 
                   Text(
-                    'Proof',
+                    'MacroSense',
                     textAlign: TextAlign.center,
                     style: textTheme.headlineLarge,
                   ),
@@ -119,7 +119,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   SizedBox(
                     width: 260,
                     child: Text(
-                      'Inicia sesión.',
+                      'Para continuar, inicia sesión.',
                       textAlign: TextAlign.center,
                       style: textTheme.bodyMedium,
                     ),
