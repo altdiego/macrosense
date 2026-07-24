@@ -51,4 +51,24 @@ class FoodService {
         .map((e) => FoodEntry.fromMap(e as Map<String, dynamic>))
         .toList();
   }
+
+  Future<List<FoodEntry>> getEntriesForRange(DateTime start, DateTime end) async {
+    final user = _client.auth.currentUser;
+    if (user == null) return [];
+
+    final startDate = DateTime(start.year, start.month, start.day);
+    final endDate = DateTime(end.year, end.month, end.day).add(const Duration(days: 1));
+
+    final response = await _client
+        .from('food_entries')
+        .select()
+        .eq('user_id', user.id)
+        .gte('consumed_at', startDate.toIso8601String())
+        .lt('consumed_at', endDate.toIso8601String())
+        .order('consumed_at', ascending: true);
+
+    return (response as List)
+        .map((e) => FoodEntry.fromMap(e as Map<String, dynamic>))
+        .toList();
+  }
 }

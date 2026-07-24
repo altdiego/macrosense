@@ -1,0 +1,33 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0A202"/>
+      <stop offset="50%" stop-color="#DB9C14"/>
+      <stop offset="100%" stop-color="#BF790F"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFF8E7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background rounded square -->
+  <rect width="1024" height="1024" rx="224" fill="url(#bg)"/>
+
+  <!-- Circular ring (calorie progress) -->
+  <circle cx="512" cy="512" r="280" fill="none" stroke="#FFFFFF" stroke-width="48" stroke-opacity="0.25" stroke-linecap="round"/>
+  
+  <!-- Progress arc (approx 65% of circle) -->
+  <path d="M 512 232 A 280 280 0 1 1 312 690" fill="none" stroke="url(#ring)" stroke-width="48" stroke-linecap="round"/>
+
+  <!-- Fork icon in center -->
+  <g transform="translate(512, 512)" fill="#FFFFFF">
+    <!-- Fork tines -->
+    <rect x="-30" y="-100" width="8" height="70" rx="4"/>
+    <rect x="-14" y="-110" width="8" height="80" rx="4"/>
+    <rect x="2" y="-110" width="8" height="80" rx="4"/>
+    <rect x="18" y="-100" width="8" height="70" rx="4"/>
+    <!-- Fork stem -->
+    <rect x="-8" y="-30" width="16" height="120" rx="8"/>
+  </g>
+</svg>

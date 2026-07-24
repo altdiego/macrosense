@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../features/demo/demo_data.dart';
+import '../../../shell/presentation/main_shell.dart';
 import '../data/auth_service.dart';
 import 'register_screen.dart';
 
@@ -63,6 +65,14 @@ class _LoginScreenState extends State<LoginScreen> {
   void _showMessage(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(message)),
+    );
+  }
+
+  void _enterDemo() {
+    DemoMode.isActive = true;
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute(builder: (_) => const MainShell()),
+      (_) => false,
     );
   }
 
@@ -242,6 +252,14 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: const Text('Regístrate'),
                       ),
                     ],
+                  ),
+
+                  const SizedBox(height: 16),
+
+                  TextButton.icon(
+                    onPressed: _enterDemo,
+                    icon: const Icon(Icons.play_arrow_rounded, size: 20),
+                    label: const Text('Probar demo'),
                   ),
                 ],
               ),

@@ -88,7 +88,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
         targetCalories: result.calories,
         targetProteinG: result.proteinG,
         targetCarbsG: result.carbsG,
-        targetFatG: result.fatG, // 👈 cambia targetFiberG por targetFatG
+        targetFatG: result.fatG,
       );
 
       await _profileService.saveProfile(profile);
@@ -243,7 +243,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                   _buildLabel('Edad', context),
                   const SizedBox(height: 8),
                   DropdownButtonFormField<int>(
-                    value: _selectedAge,
+                    initialValue: _selectedAge,
                     decoration: const InputDecoration(),
                     items: List.generate(
                       82,
@@ -288,7 +288,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                   _buildLabel('Género', context),
                   const SizedBox(height: 8),
                   DropdownButtonFormField<String>(
-                    value: _selectedGender,
+                    initialValue: _selectedGender,
                     decoration: const InputDecoration(),
                     items: const [
                       DropdownMenuItem(value: 'male', child: Text('Masculino')),

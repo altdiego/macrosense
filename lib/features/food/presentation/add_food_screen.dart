@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../auth/data/auth_service.dart';
+import '../../scan/data/barcode_service.dart';
+import '../../scan/presentation/scan_screen.dart';
 import '../data/food.dart';
 import '../data/food_entry.dart';
 import '../data/food_service.dart';
@@ -44,6 +46,27 @@ class _AddFoodScreenState extends State<AddFoodScreen>
 
   void _showMessage(String msg) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+  }
+
+  Future<void> _openScanner() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ScanScreen(
+          onResult: (result) async {
+            await _saveEntry(
+              name: result.brand != null
+                  ? '${result.name} (${result.brand})'
+                  : result.name,
+              calories: result.caloriesPer100g,
+              protein: result.proteinPer100g,
+              carbs: result.carbsPer100g,
+              fat: result.fatPer100g,
+            );
+          },
+        ),
+      ),
+    );
   }
 
   Future<void> _saveEntry({
@@ -126,6 +149,14 @@ class _AddFoodScreenState extends State<AddFoodScreen>
     return Scaffold(
       appBar: AppBar(
         title: const Text('Agregar alimento'),
+        actions: [
+          IconButton(
+            onPressed: _openScanner,
+            icon: const Icon(Icons.qr_code_scanner_rounded),
+            color: AppColors.primary,
+            tooltip: 'Escanear',
+          ),
+        ],
         bottom: TabBar(
           controller: _tabController,
           labelColor: AppColors.primaryDark,
