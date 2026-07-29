@@ -19,19 +19,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       icon: Icons.calculate_rounded,
       title: 'Calcula tus macros',
       subtitle: 'Obtén tus metas diarias de calorías, proteínas, carbohidratos y grasas en segundos.',
-      gradient: [Color(0xFFF0A202), Color(0xFFDB9C14)],
+      gradient: [AppColors.primary, Color(0xFF43A047)],
     ),
     _OnboardingPageData(
       icon: Icons.restaurant_rounded,
       title: 'Registra tus comidas',
       subtitle: 'Busca alimentos en el catálogo o ingrésalos manualmente. Organiza por desayuno, almuerzo, cena o snack.',
-      gradient: [Color(0xFFDB9C14), Color(0xFFBF790F)],
+      gradient: [AppColors.accent, Color(0xFFFF8F00)],
     ),
     _OnboardingPageData(
       icon: Icons.insights_rounded,
       title: 'Mide tu progreso',
       subtitle: 'Visualiza tu avance diario con gráficos claros y mantén el rumbo hacia tus objetivos.',
-      gradient: [Color(0xFFBF790F), Color(0xFF8D5A12)],
+      gradient: [AppColors.primaryDark, AppColors.primary],
     ),
   ];
 

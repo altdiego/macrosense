@@ -137,7 +137,7 @@ class ProfileScreenState extends State<ProfileScreen> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Cerrar sesión'),
+        title: const Text('Cerrar sesion'),
         content: const Text('¿Estás seguro que quieres salir?'),
         actions: [
           TextButton(
@@ -495,9 +495,9 @@ class ProfileScreenState extends State<ProfileScreen> {
                             children: [
                               _goalRow('Calorías', _profile!.targetCalories, 'kcal', AppColors.primary),
                               const Divider(height: 20),
-                              _goalRow('Proteína', _profile!.targetProteinG, 'g', const Color(0xFFF0A202)),
-                              _goalRow('Carbohidratos', _profile!.targetCarbsG, 'g', const Color(0xFFBF790F)),
-                              _goalRow('Grasas', _profile!.targetFatG, 'g', const Color(0xFF8D5A12)),
+                              _goalRow('Proteína', _profile!.targetProteinG, 'g', AppColors.protein),
+                              _goalRow('Carbohidratos', _profile!.targetCarbsG, 'g', AppColors.carbs),
+                              _goalRow('Grasas', _profile!.targetFatG, 'g', AppColors.fat),
                             ],
                           ),
                         ),

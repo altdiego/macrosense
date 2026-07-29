@@ -128,7 +128,7 @@ class StatsScreenState extends State<StatsScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('Estadísticas')),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
+          ? const StatsShimmer()
           : SafeArea(
               top: false,
               child: RefreshIndicator(
@@ -182,7 +182,7 @@ class StatsScreenState extends State<StatsScreen> {
         Icons.local_fire_department_rounded,
         '$avgCal',
         'kcal/día prom.',
-        const Color(0xFFF0A202),
+        AppColors.protein,
       ),
       const SizedBox(width: 10),
       _statCard(
@@ -424,7 +424,7 @@ class StatsScreenState extends State<StatsScreen> {
                 sections: [
                   PieChartSectionData(
                     value: avgP,
-                    color: const Color(0xFFF0A202),
+                    color: AppColors.protein,
                     title: '${pPct.round()}%',
                     titleStyle: const TextStyle(
                       color: Colors.white,
@@ -435,7 +435,7 @@ class StatsScreenState extends State<StatsScreen> {
                   ),
                   PieChartSectionData(
                     value: avgC,
-                    color: const Color(0xFFBF790F),
+                    color: AppColors.carbs,
                     title: '${cPct.round()}%',
                     titleStyle: const TextStyle(
                       color: Colors.white,
@@ -446,7 +446,7 @@ class StatsScreenState extends State<StatsScreen> {
                   ),
                   PieChartSectionData(
                     value: avgF,
-                    color: const Color(0xFF8D5A12),
+                    color: AppColors.fat,
                     title: '${fPct.round()}%',
                     titleStyle: const TextStyle(
                       color: Colors.white,
@@ -460,11 +460,11 @@ class StatsScreenState extends State<StatsScreen> {
             ),
           ),
           const SizedBox(height: 16),
-          _macroLegend('Proteína', avgP, 'g', const Color(0xFFF0A202)),
+          _macroLegend('Proteína', avgP, 'g', AppColors.protein),
           const SizedBox(height: 6),
-          _macroLegend('Carbohidratos', avgC, 'g', const Color(0xFFBF790F)),
+          _macroLegend('Carbohidratos', avgC, 'g', AppColors.carbs),
           const SizedBox(height: 6),
-          _macroLegend('Grasas', avgF, 'g', const Color(0xFF8D5A12)),
+          _macroLegend('Grasas', avgF, 'g', AppColors.fat),
         ],
       ),
     );

@@ -74,7 +74,7 @@ class _WaterTrackerState extends State<WaterTracker> {
                 width: 32,
                 height: 32,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF2196F3).withValues(alpha: 0.12),
+                  color: AppColors.water.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: const Icon(Icons.water_drop_rounded, color: Color(0xFF2196F3), size: 18),
@@ -99,7 +99,7 @@ class _WaterTrackerState extends State<WaterTracker> {
             child: LinearProgressIndicator(
               value: progress,
               minHeight: 8,
-              backgroundColor: const Color(0xFF2196F3).withValues(alpha: 0.12),
+              backgroundColor: AppColors.water.withValues(alpha: 0.12),
               valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF2196F3)),
             ),
           ),
@@ -120,7 +120,7 @@ class _WaterTrackerState extends State<WaterTracker> {
                 child: IconButton(
                   onPressed: _removeGlass,
                   icon: const Icon(Icons.remove_circle_outline_rounded),
-                  color: _glasses > 0 ? const Color(0xFF2196F3) : AppColors.border,
+                  color: _glasses > 0 ? AppColors.water : AppColors.border,
                   iconSize: 28,
                   padding: EdgeInsets.zero,
                   constraints: const BoxConstraints(minWidth: 36, minHeight: 36),

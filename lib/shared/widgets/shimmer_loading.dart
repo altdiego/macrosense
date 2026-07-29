@@ -151,6 +151,63 @@ class DiaryShimmer extends StatelessWidget {
   }
 }
 
+class StatsShimmer extends StatelessWidget {
+  const StatsShimmer({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const ShimmerBox(width: 160, height: 28),
+          const SizedBox(height: 6),
+          const ShimmerBox(width: 200, height: 14),
+          const SizedBox(height: 24),
+          Row(
+            children: List.generate(
+              3,
+              (i) => const Expanded(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 5),
+                  child: ShimmerBox(width: 100, height: 90, radius: 16),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 24),
+          const ShimmerBox(width: 120, height: 18),
+          const SizedBox(height: 14),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: AppColors.white,
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: AppColors.border),
+            ),
+            child: const ShimmerBox(width: double.infinity, height: 200, radius: 8),
+          ),
+          const SizedBox(height: 28),
+          const ShimmerBox(width: 140, height: 18),
+          const SizedBox(height: 14),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: AppColors.white,
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(color: AppColors.border),
+            ),
+            child: const ShimmerBox(width: 160, height: 160, radius: 90),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class EmptyState extends StatelessWidget {
   final IconData icon;
   final String title;

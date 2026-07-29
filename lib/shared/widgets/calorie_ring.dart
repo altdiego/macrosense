@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import '../../core/theme/app_colors.dart';
 
 class CalorieRing extends StatelessWidget {
   final double progress;
@@ -45,7 +46,7 @@ class _RingPainter extends CustomPainter {
     final sweepAngle = 2 * pi * progress;
 
     final backgroundPaint = Paint()
-      ..color = const Color(0xFFDB9C14).withValues(alpha: 0.10)
+      ..color = AppColors.primary.withValues(alpha: 0.10)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 14
       ..strokeCap = StrokeCap.round;
@@ -65,9 +66,9 @@ class _RingPainter extends CustomPainter {
           startAngle: -pi / 2,
           endAngle: 3 * pi / 2,
           colors: [
-            Color(0xFFF0A202),
-            Color(0xFFDB9C14),
-            Color(0xFFBF790F),
+            AppColors.primary,
+            AppColors.accent,
+            AppColors.fat,
           ],
         ).createShader(rect)
         ..style = PaintingStyle.stroke

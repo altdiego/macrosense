@@ -6,7 +6,7 @@ class DemoMode {
 
   static UserProfile get profile => UserProfile(
         id: 'demo-user',
-        fullName: ' Diego Demo',
+        fullName: 'Diego Demo',
         age: 28,
         heightCm: 175,
         weightKg: 72.5,

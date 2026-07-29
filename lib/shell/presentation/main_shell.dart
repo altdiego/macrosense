@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../core/theme/app_colors.dart';
 import '../../dashboard/presentation/dashboard_screen.dart';
 import '../../features/food/presentation/diary_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
@@ -46,49 +45,31 @@ class _MainShellState extends State<MainShell> {
           ProfileScreen(key: _profileKey),
         ],
       ),
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          border: Border(
-            top: BorderSide(color: AppColors.border, width: 0.5),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _currentIndex,
+        onDestinationSelected: _onTabChanged,
+        destinations: [
+          NavigationDestination(
+            icon: Icon(Icons.home_outlined, color: Theme.of(context).colorScheme.outline),
+            selectedIcon: const Icon(Icons.home_rounded),
+            label: 'Inicio',
           ),
-        ),
-        child: NavigationBar(
-          selectedIndex: _currentIndex,
-          onDestinationSelected: _onTabChanged,
-          backgroundColor: AppColors.white,
-          surfaceTintColor: Colors.transparent,
-          indicatorColor: AppColors.primary.withValues(alpha: 0.12),
-          labelTextStyle: WidgetStateProperty.resolveWith((states) {
-            final selected = states.contains(WidgetState.selected);
-            return TextStyle(
-              fontSize: 10,
-              fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-              color: selected ? AppColors.primary : AppColors.textSecondary,
-            );
-          }),
-          destinations: [
-            NavigationDestination(
-              icon: Icon(Icons.home_outlined, color: AppColors.textSecondary),
-              selectedIcon: const Icon(Icons.home_rounded, color: AppColors.primary),
-              label: 'Inicio',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.menu_book_outlined, color: AppColors.textSecondary),
-              selectedIcon: const Icon(Icons.menu_book_rounded, color: AppColors.primary),
-              label: 'Diario',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.bar_chart_outlined, color: AppColors.textSecondary),
-              selectedIcon: const Icon(Icons.bar_chart_rounded, color: AppColors.primary),
-              label: 'Stats',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.person_outline_rounded, color: AppColors.textSecondary),
-              selectedIcon: const Icon(Icons.person_rounded, color: AppColors.primary),
-              label: 'Perfil',
-            ),
-          ],
-        ),
+          NavigationDestination(
+            icon: Icon(Icons.menu_book_outlined, color: Theme.of(context).colorScheme.outline),
+            selectedIcon: const Icon(Icons.menu_book_rounded),
+            label: 'Diario',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.bar_chart_outlined, color: Theme.of(context).colorScheme.outline),
+            selectedIcon: const Icon(Icons.bar_chart_rounded),
+            label: 'Stats',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.person_outline_rounded, color: Theme.of(context).colorScheme.outline),
+            selectedIcon: const Icon(Icons.person_rounded),
+            label: 'Perfil',
+          ),
+        ],
       ),
     );
   }
