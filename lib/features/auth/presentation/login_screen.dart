@@ -121,7 +121,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ],
                     ),
                     child: const Icon(
-                      Icons.restaurant_menu_rounded,
+                      Icons.eco_rounded,
                       color: Colors.white,
                       size: 34,
                     ),
@@ -133,6 +133,17 @@ class _LoginScreenState extends State<LoginScreen> {
                     'MacroSense',
                     textAlign: TextAlign.center,
                     style: textTheme.headlineLarge,
+                  ),
+
+                  const SizedBox(height: 6),
+
+                  Text(
+                    'Tu nutrición inteligente',
+                    textAlign: TextAlign.center,
+                    style: textTheme.bodyMedium?.copyWith(
+                      color: AppColors.textSecondary,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
 
                   const SizedBox(height: 10),
